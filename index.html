@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7faff" />
+<title>Narrative OS v2</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=2.0" />
+<link rel="icon" href="icons/icon-192.png?v=2.0" />
+<link rel="stylesheet" href="styles.narrative.v2.css?v=2.0" />
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(reg=>reg.unregister()));}</script>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div><p class="eyebrow">Meaning Layer</p><h1>Narrative OS v2</h1></div><button id="themeBtn" class="icon-btn">◐</button></header>
+<main>
+<section id="dashboard" class="view active">
+<section class="hero-card"><h2>What story is emerging?</h2><p class="muted">Observation → Meaning → Implication → Action.</p><div class="narrative-total"><strong id="momentumScore">0</strong><span>Narrative Momentum</span></div><div id="currentNarrative" class="current-narrative muted">Add a narrative entry to surface the current story.</div><div class="summary-list" id="domainCards"></div></section>
+<section class="panel"><div class="panel-head"><h3>Emerging Themes</h3><span id="themeLabel" class="mini-badge">Building signal</span></div><div id="themeChips" class="theme-grid"></div></section>
+<section class="panel"><div class="panel-head"><h3>Recent Narratives</h3><span id="recentCount" class="muted small">0 entries</span></div><div id="recentEntries" class="entry-list"></div></section>
+</section>
+<section id="capture" class="view">
+<div class="domain-title"><span style="color:var(--blue)">Capture</span><h2>New narrative</h2></div>
+<form class="quick-form" id="narrativeForm">
+<label>Observation</label><textarea name="observation" placeholder="What happened?" required></textarea>
+<label>Meaning</label><textarea name="meaning" placeholder="Why does this matter?" required></textarea>
+<label>Implication</label><textarea name="implication" placeholder="What does this suggest?" required></textarea>
+<label>Action</label><textarea name="action" placeholder="What happens next?" required></textarea>
+<label>Theme</label><select name="theme"><option>Commercialization</option><option>Health</option><option>Relationships</option><option>Career</option><option>Family</option><option>Athletics</option><option>Founder</option><option>Pressure</option><option>Other</option></select>
+<button class="primary-btn" type="submit">Save Narrative</button>
+</form>
+</section>
+<section id="observation" class="view domain-view"><div class="domain-title"><span style="color:var(--blue)">What happened?</span><h2>Observation</h2></div><section class="card metric-card"><div><div class="metric-label">Signal</div><div class="metric-value" id="observationMetric">0 entries</div><p class="muted small">Raw events and moments.</p></div><div class="ring"><span id="observationScore">0</span><small>items</small></div></section><h3>Quick Add</h3><div class="chips" data-domain="observation"></div><h3>Observation Ledger</h3><div id="observationList" class="entry-list"></div></section>
+<section id="meaning" class="view domain-view"><div class="domain-title"><span style="color:var(--purple)">Why does this matter?</span><h2>Meaning</h2></div><section class="card metric-card"><div><div class="metric-label">Signal</div><div class="metric-value" id="meaningMetric">0 entries</div><p class="muted small">Pattern recognition and significance.</p></div><div class="ring"><span id="meaningScore">0</span><small>items</small></div></section><h3>Quick Add</h3><div class="chips" data-domain="meaning"></div><h3>Meaning Ledger</h3><div id="meaningList" class="entry-list"></div></section>
+<section id="implication" class="view domain-view"><div class="domain-title"><span style="color:var(--orange)">What does this suggest?</span><h2>Implication</h2></div><section class="card metric-card"><div><div class="metric-label">Signal</div><div class="metric-value" id="implicationMetric">0 entries</div><p class="muted small">Direction, consequence, and future signal.</p></div><div class="ring"><span id="implicationScore">0</span><small>items</small></div></section><h3>Quick Add</h3><div class="chips" data-domain="implication"></div><h3>Implication Ledger</h3><div id="implicationList" class="entry-list"></div></section>
+<section id="action" class="view domain-view"><div class="domain-title"><span style="color:var(--green)">What happens next?</span><h2>Action</h2></div><section class="card metric-card"><div><div class="metric-label">Signal</div><div class="metric-value" id="actionMetric">0 entries</div><p class="muted small">Movement created by the narrative.</p></div><div class="ring"><span id="actionScore">0</span><small>items</small></div></section><h3>Quick Add</h3><div class="chips" data-domain="action"></div><h3>Action Ledger</h3><div id="actionList" class="entry-list"></div></section>
+<section id="settings" class="view"><div class="domain-title"><span style="color:var(--blue)">Control</span><h2>More</h2></div><section class="panel"><h3>Data</h3><div class="settings-actions"><button id="exportBtn">Export JSON</button><label class="file-btn">Import JSON<input id="importFile" type="file" accept="application/json" hidden /></label><button id="clearBtn" class="danger">Clear All</button></div><p class="muted small">All Narrative OS data is stored locally on this device.</p></section><section class="panel"><h3>Product frame</h3><p class="muted">Narrative OS captures the meaning layer through Observation, Meaning, Implication, and Action.</p></section></section>
+</main>
+<nav class="bottom-nav"><button class="nav-btn active" data-view="dashboard">⌂<span>Home</span></button><button class="nav-btn" data-view="capture">＋<span>Add</span></button><button class="nav-btn" data-view="observation">◉<span>Observe</span></button><button class="nav-btn" data-view="meaning">✦<span>Meaning</span></button><button class="nav-btn" data-view="implication">↗<span>Imply</span></button><button class="nav-btn" data-view="action">✓<span>Act</span></button><button class="nav-btn" data-view="settings">☰<span>More</span></button></nav>
+</div><script src="app.narrative.v2.js?v=2.0"></script>
+</body></html>
